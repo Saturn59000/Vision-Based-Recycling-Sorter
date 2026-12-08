@@ -1,5 +1,7 @@
 # Recycling Sorter
 
+Author: Derek Wilson
+
 A Raspberry Pi ball sorter built for BCIT ELEX 4618. A camera looks at each ball on the track, OpenCV classifies it by colour (orange, green, yellow or blue) using HSV thresholds, and a servo gate drops it into the matching bin. Counts per colour are shown on a cvui control panel.
 
 The finished system sorts at a throughput of about **1 marble per second**.
@@ -78,5 +80,3 @@ Mechanical Design/  3D-printable parts (.3mf)
 
 - `server.cpp` / `server.h`: course-provided TCP server by Craig Hennessey (BCIT ELEX 4618).
 - [cvui](https://github.com/Dovyski/cvui) by Fernando Bevilacqua, MIT licence.
-
-Author: Derek Wilson
