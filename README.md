@@ -4,15 +4,10 @@ A Raspberry Pi ball sorter built for BCIT ELEX 4618. A camera looks at each ball
 
 The finished system sorts at a throughput of about **1 marble per second**.
 
+This was developed for Craig Hennessey's ELEX 4618: Object Oriented Programming in Spring of 2025
 ## Demo
 
-<p align="center">
-  <a href="docs/media/marble-sorter-demo.mp4">
-    <img src="docs/images/demo-video-thumbnail.jpg" alt="Marble sorter demo video: click to play" width="320">
-  </a>
-  <br>
-  <em>Click to watch the sorter in action (30 s)</em>
-</p>
+https://github.com/user-attachments/assets/e5c34976-03e1-429a-9d77-513c0b08cf0a
 
 ## Features
 
