@@ -1,0 +1,56 @@
+# Recycling Sorter
+
+A Raspberry Pi ball sorter built for BCIT ELEX 4618. A camera looks at each ball on the track, OpenCV classifies it by colour (orange, green, yellow or blue) using HSV thresholds, and a servo gate drops it into the matching bin. Counts per colour are shown on a cvui control panel.
+
+## Features
+
+- **Automatic mode**: detects and sorts each ball by colour.
+- **Manual mode**: a physical button per colour (with an LED) sorts the current ball into a chosen bin.
+- **Remote control**: a TCP server on port 4618 accepts commands such as `S 0 1` (start), `S 0 2` (manual mode) and `S 1 <0-3>` (sort to orange/green/yellow/blue), and streams the camera image.
+- **Live tuning**: HSV threshold sliders in the GUI.
+
+## Hardware
+
+- Raspberry Pi with a libcamera camera module
+- Servos and conveyor motor on GPIO (driven with pigpio)
+- Push buttons and LEDs on GPIO
+- MCP3008 ADC over SPI for analog input
+
+## Building (on the Raspberry Pi)
+
+Install the dependencies:
+
+```sh
+sudo apt install build-essential cmake libopencv-dev libx11-dev pigpio
+```
+
+OpenCV needs GStreamer support for the `libcamerasrc` camera pipeline.
+
+Build:
+
+```sh
+cmake -B build
+cmake --build build -j
+```
+
+Run it with root privileges, since pigpio needs direct hardware access:
+
+```sh
+sudo ./build/recycling_sorter
+```
+
+Press `q` in the GUI window to quit.
+
+## Project layout
+
+```
+header/   class headers (CBase4618, CControlPi, CRecyclingSort, CServer, cvui)
+source/   implementations and main.cpp
+```
+
+## Credits
+
+- `server.cpp` / `server.h`: course-provided TCP server by Craig Hennessey (BCIT ELEX 4618).
+- [cvui](https://github.com/Dovyski/cvui) by Fernando Bevilacqua, MIT licence.
+
+Author: Derek Wilson
