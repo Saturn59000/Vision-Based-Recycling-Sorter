@@ -2,6 +2,8 @@
 
 A Raspberry Pi ball sorter built for BCIT ELEX 4618. A camera looks at each ball on the track, OpenCV classifies it by colour (orange, green, yellow or blue) using HSV thresholds, and a servo gate drops it into the matching bin. Counts per colour are shown on a cvui control panel.
 
+The finished system sorts at a throughput of about **1 marble per second**.
+
 ## Features
 
 - **Automatic mode**: detects and sorts each ball by colour.
@@ -15,6 +17,20 @@ A Raspberry Pi ball sorter built for BCIT ELEX 4618. A camera looks at each ball
 - Servos and conveyor motor on GPIO (driven with pigpio)
 - Push buttons and LEDs on GPIO
 - MCP3008 ADC over SPI for analog input
+
+## Mechanical design
+
+The 3D-printed parts are in [`Mechanical Design/`](Mechanical%20Design/) as `.3mf` files, which open in slicers such as PrusaSlicer, Bambu Studio and Cura:
+
+| File | Part |
+|------|------|
+| `Hopper v2.3mf` | Hopper that holds the marbles before sorting |
+| `spinning wheel v4.3mf` | Spinning wheel |
+| `Motor base plate v4.3mf` | Base plate for the drive motor |
+| `servo mount v2.3mf` | Servo mount |
+| `tube v2.3mf` | Tube |
+| `Pipe joiner v1.3mf` | Pipe joiner |
+| `popcorn sorter - newer addition v8.3mf` | Later addition to the sorter |
 
 ## Building (on the Raspberry Pi)
 
@@ -44,8 +60,9 @@ Press `q` in the GUI window to quit.
 ## Project layout
 
 ```
-header/   class headers (CBase4618, CControlPi, CRecyclingSort, CServer, cvui)
-source/   implementations and main.cpp
+header/             class headers (CBase4618, CControlPi, CRecyclingSort, CServer, cvui)
+source/             implementations and main.cpp
+Mechanical Design/  3D-printable parts (.3mf)
 ```
 
 ## Credits
