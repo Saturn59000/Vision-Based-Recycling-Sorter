@@ -14,3 +14,7 @@ recycling_sorter
 # OS
 .DS_Store
 Thumbs.db
+
+# Original full-size video (a compressed copy is in docs/media)
+*.MOV
+*.mov

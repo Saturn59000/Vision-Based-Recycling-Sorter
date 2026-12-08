@@ -4,6 +4,16 @@ A Raspberry Pi ball sorter built for BCIT ELEX 4618. A camera looks at each ball
 
 The finished system sorts at a throughput of about **1 marble per second**.
 
+## Demo
+
+<p align="center">
+  <a href="docs/media/marble-sorter-demo.mp4">
+    <img src="docs/images/demo-video-thumbnail.jpg" alt="Marble sorter demo video: click to play" width="320">
+  </a>
+  <br>
+  <em>Click to watch the sorter in action (30 s)</em>
+</p>
+
 ## Features
 
 - **Automatic mode**: detects and sorts each ball by colour.
@@ -19,6 +29,10 @@ The finished system sorts at a throughput of about **1 marble per second**.
 - MCP3008 ADC over SPI for analog input
 
 ## Mechanical design
+
+<p align="center">
+  <img src="docs/images/popcorn-sorter-render.png" alt="Render of the popcorn sorter body" width="380">
+</p>
 
 The 3D-printed parts are in [`Mechanical Design/`](Mechanical%20Design/) as `.3mf` files, which open in slicers such as PrusaSlicer, Bambu Studio and Cura:
 
